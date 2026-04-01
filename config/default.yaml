@@ -1,0 +1,28 @@
+cache:
+  db_path: "~/.evidence-check/cache.db"
+  ttl:
+    pubmed: 30
+    clinvar: 90
+    myvariant: 90
+    gwas_catalog: 90
+    guidelines: 180
+    web: 7
+
+rate_limits:
+  pubmed: 0.35
+  myvariant: 0.1
+  clinvar: 0.11
+  gwas_catalog: 0.5
+
+modules:
+  pubmed:
+    enabled: true
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+  genomics:
+    enabled: false
+  behavioral:
+    enabled: false
+  psychiatry:
+    enabled: false
+  general:
+    enabled: false

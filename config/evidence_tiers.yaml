@@ -1,0 +1,16 @@
+tiers:
+  E1:
+    name: Clinical-grade
+    description: "CPIC/DPWG guideline, multiple large studies, clinical PGx panels"
+  E2:
+    name: Well-replicated
+    description: "Multiple GWAS, meta-analyses, OR > 1.5"
+  E3:
+    name: Supported
+    description: "2-5 studies, plausible mechanism, OR 1.2-1.5"
+  E4:
+    name: Suggestive
+    description: "Single well-powered study OR multiple underpowered"
+  E5:
+    name: Speculative
+    description: "Preliminary, animal models, personal observation, N=1"
