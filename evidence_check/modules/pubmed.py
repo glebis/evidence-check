@@ -45,6 +45,11 @@ class PubMedVerifier(BaseVerifier):
         self._last_request_time: float = 0.0
         self._client: httpx.AsyncClient | None = None
 
+    async def close(self) -> None:
+        """Close the underlying HTTP client."""
+        if self._client is not None and not self._client.is_closed:
+            await self._client.aclose()
+
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
             self._client = httpx.AsyncClient(
@@ -151,10 +156,10 @@ class PubMedVerifier(BaseVerifier):
 
         return Verdict(
             claim=claim,
-            status=Status.INSUFFICIENT_DATA,
-            confidence=0.2,
+            status=Status.UNSUPPORTED,
+            confidence=0.3,
             evidence_tier="E4",
-            reasoning="Could not retrieve paper details from PubMed.",
+            reasoning="Referenced PMID(s) not found or unavailable in PubMed.",
         )
 
     def supported_claim_types(self) -> list[ClaimType]:
@@ -177,7 +182,10 @@ class PubMedVerifier(BaseVerifier):
             resp.raise_for_status()
             data = resp.json()
             result = data.get("result", {})
-            return result.get(pmid)
+            paper = result.get(pmid)
+            if paper is None or "error" in paper:
+                return None
+            return paper
         except (httpx.HTTPError, KeyError, ValueError):
             return None
 
